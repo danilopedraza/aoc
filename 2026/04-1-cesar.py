@@ -29,7 +29,6 @@ def allFixedLenPrograms(badcode: str, programLen: int) -> Generator[str]:
     restrictions = allRestrictions(badcode, programLen)
     yield from allPossibleWords(restrictions)
 
-
 def allPrograms(badcode: str) -> Generator[str]:
     for wordlen in range(1, len(badcode) + 1):
         yield from allFixedLenPrograms(badcode, wordlen)
