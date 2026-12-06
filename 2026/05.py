@@ -1,6 +1,5 @@
 from itertools import count
 from typing import Generator
-from decimal import DivisionUndefined
 import dataclasses
 
 @dataclasses.dataclass(frozen=True, slots=True)
