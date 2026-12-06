@@ -1,3 +1,5 @@
+import sys
+
 alphabet = 'roygbv'
 
 def solveGroup(group: set[str]) -> str:
@@ -42,3 +44,5 @@ if __name__ == '__main__':
     with open('04.in', 'r') as f:
         badcodes = f.read().splitlines()
     print(sum(len(next(allPrograms(badcode))) for badcode in badcodes))
+    sys.setrecursionlimit(2000)
+    print(len(next(allPrograms(''.join(badcodes)))))
