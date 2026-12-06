@@ -1,25 +1,27 @@
-alphabet = "roygbv"
+alphabet = 'roygbv'
+
+def solveGroup(group: set[str]) -> str:
+    match (len(group), '?' in group):
+        case (1, True):
+            return alphabet
+        case (1, False):
+            return next(iter(group))
+        case (2, True):
+            group.remove('?')
+            return next(iter(group))
+        case _:
+            return ''
 
 def allRestrictions(badcode: str, programLen: int) -> list[str]:
-    res = [set() for _ in range(programLen)]
-    for i in range(len(badcode)):
-        res[i % programLen].add(badcode[i])
-
-    for i in range(programLen):
-        if len(res[i]) == 1 and '?' in res[i]:
-            res[i] = list(alphabet)
-        elif len(res[i]) == 1:
-            res[i] = [next(iter(res[i]))]
-        elif len(res[i]) == 2 and '?' in res[i]:
-            res[i].remove('?')
-            res[i] = [next(iter(res[i]))]
-        else:
-            res[i] = []
-    return res
+    groups = (
+        set(badcode[j] for j in range(i, len(badcode), programLen))
+        for i in range(programLen)
+    )
+    return list(map(solveGroup, groups))
 
 def allPossibleWords(restrictions: list[str]) -> Generator[str]:
     if not restrictions:
-        yield ""
+        yield ''
         return
     for c in restrictions[0]:
         for word in allPossibleWords(restrictions[1:]):
