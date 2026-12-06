@@ -8,7 +8,7 @@ def histogram(numbers: Iterable[int]) -> dict[int, int]:
         counts[number] += 1
     return counts
 
-def keys(numbers: Iterable[int]) -> int:
+def keys(numbers: Iterable[int]) -> tuple[int, int]:
     counts = histogram(numbers)
     sortedByFrequency = sorted(counts, key=lambda num: counts[num])
     first_key = prod(sortedByFrequency[-3:])

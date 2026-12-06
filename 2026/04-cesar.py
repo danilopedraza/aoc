@@ -1,3 +1,4 @@
+from typing import Generator
 import sys
 
 alphabet = 'roygbv'
@@ -37,8 +38,8 @@ def allPrograms(badcode: str) -> Generator[str]:
     for wordlen in range(1, len(badcode) + 1):
         yield from allFixedLenPrograms(badcode, wordlen)
 
-def minimalProgram(badcode: str) -> str | None:
-    return next(allPrograms(badcode), None)
+def minimalProgram(badcode: str) -> str:
+    return next(allPrograms(badcode))
 
 if __name__ == '__main__':
     with open('04.in', 'r') as f:
