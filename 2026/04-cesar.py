@@ -37,12 +37,12 @@ def allPrograms(badcode: str) -> Generator[str]:
     for wordlen in range(1, len(badcode) + 1):
         yield from allFixedLenPrograms(badcode, wordlen)
 
-def shortProgram(badcode: str) -> str | None:
-    return next(programCandidates(badcode, allRestrictions(badcode)))
+def minimalProgram(badcode: str) -> str | None:
+    return next(allPrograms(badcode), None)
 
 if __name__ == '__main__':
     with open('04.in', 'r') as f:
         badcodes = f.read().splitlines()
-    print(sum(len(next(allPrograms(badcode))) for badcode in badcodes))
+    print(sum(map(len, map(minimalProgram, badcodes))))
     sys.setrecursionlimit(2000)
-    print(len(next(allPrograms(''.join(badcodes)))))
+    print(len(minimalProgram(''.join(badcodes))))
