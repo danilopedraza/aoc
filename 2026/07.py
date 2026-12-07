@@ -59,6 +59,5 @@ def coordinates(name: str, indications: dict[str, Indication], cache: dict[str, 
 if __name__ == '__main__':
     with open('07.in', 'r') as f:
         indications = dict(map(parseIndication, f.read().splitlines()))
-    cache = {}
-    x, y = coordinates('SHOVEL', indications, cache)
+    x, y = coordinates('SHOVEL', indications)
     print(f'{x},{y}')
