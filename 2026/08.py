@@ -31,10 +31,10 @@ def extendedSeedAt(index: int, seed: str) -> str:
     )
     currentTriangularNumber = (currentIteration * (currentIteration + 1)) // 2
     previousTriangularNumber = currentTriangularNumber - currentIteration
-    
+
     invertedDelta = index - len(seed) - previousTriangularNumber
-    delta = currentIteration - invertedDelta
-    predecessorIndex = currentIteration - 2 + delta
+    delta = currentIteration - invertedDelta - 1
+    predecessorIndex = currentIteration - 1 + delta
     return extendedSeedAt(predecessorIndex, seed)
 
 def password(spec: PasswordSpec) -> str:
