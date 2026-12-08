@@ -45,7 +45,8 @@ def password(spec: PasswordSpec) -> str:
 
 if __name__ == '__main__':
     with open('08.in', 'r') as f:
-        spec = parsePasswordSpec(f.read())
+        text = f.read()
+    spec = parsePasswordSpec(text)
     print(password(spec))
     actualSpec = fixPasswordSpec(spec)
     print(password(actualSpec))
